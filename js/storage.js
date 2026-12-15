@@ -1,15 +1,16 @@
 /**
  * storage.js
- * LocalStorage state store (accounts, transactions, budgets, settings) + IndexedDB receipts.
+ * Normalized persistence layer for Accounts, Transactions, Budgets, Settings,
+ * and IndexedDB receipt image storage.
  */
 
 const StorageService = (() => {
-  const STORAGE_KEY = 'rupeeledger_personal_v1';
+  const STORAGE_KEY = 'rupeeledger_db_v1';
   const IDB_NAME = 'RupeeLedgerReceiptsDB';
   const IDB_STORE = 'receipts';
 
   const DEFAULT_SETTINGS = {
-    theme: 'obsidian-indigo',
+    theme: 'ultraviolet',
     accentColor: '',
     currency: '₹',
     numberFormat: 'en-IN',
@@ -20,38 +21,34 @@ const StorageService = (() => {
     pinCode: ''
   };
 
-  let state = { accounts: [], transactions: [], budgets: [], settings: { ...DEFAULT_SETTINGS } };
-  let dbPromise = null;
+  let state = {
+    accounts: [],
+    transactions: [],
+    budgets: [],
+    settings: { ...DEFAULT_SETTINGS }
+  };
 
-  function createSeedState() {
-    const now = new Date();
-    const isoDaysAgo = (days, hour = 10) => {
-      const d = new Date(now);
-      d.setDate(d.getDate() - days);
-      d.setHours(hour, 15, 0, 0);
-      return d.toISOString();
-    };
-
+  function createInitialState() {
+    const now = new Date().toISOString();
     return {
       accounts: [
-        { id: 'acc_cash', name: 'Cash Wallet', accountType: 'Cash', openingBalance: 4500, createdAt: isoDaysAgo(30) },
-        { id: 'acc_bank', name: 'Primary Bank', accountType: 'Bank', openingBalance: 42000, createdAt: isoDaysAgo(30) },
-        { id: 'acc_savings', name: 'Savings Vault', accountType: 'Savings', openingBalance: 85000, createdAt: isoDaysAgo(30) },
-        { id: 'acc_upi', name: 'UPI Wallet', accountType: 'UPI / Wallet', openingBalance: 3200, createdAt: isoDaysAgo(30) }
+        {
+          id: 'acc_cash',
+          name: 'Cash Wallet',
+          accountType: 'Cash',
+          openingBalance: 0,
+          createdAt: now
+        },
+        {
+          id: 'acc_bank',
+          name: 'Bank Account',
+          accountType: 'Bank',
+          openingBalance: 0,
+          createdAt: now
+        }
       ],
-      transactions: [
-        { id: 'tx_seed_1', type: 'income', amount: 65000, date: isoDaysAgo(6, 9), accountId: 'acc_bank', sourceAccountId: null, destinationAccountId: null, category: 'Salary', description: 'Monthly Salary Credit', receiptId: null, createdAt: isoDaysAgo(6, 9), updatedAt: isoDaysAgo(6, 9) },
-        { id: 'tx_seed_2', type: 'transfer', amount: 15000, date: isoDaysAgo(5, 11), accountId: null, sourceAccountId: 'acc_bank', destinationAccountId: 'acc_savings', category: 'Transfer', description: 'Personal Savings Transfer', receiptId: null, createdAt: isoDaysAgo(5, 11), updatedAt: isoDaysAgo(5, 11) },
-        { id: 'tx_seed_3', type: 'expense', amount: 14500, date: isoDaysAgo(4, 14), accountId: 'acc_bank', sourceAccountId: null, destinationAccountId: null, category: 'Rent & Utilities', description: 'Home Rent & Electricity', receiptId: null, createdAt: isoDaysAgo(4, 14), updatedAt: isoDaysAgo(4, 14) },
-        { id: 'tx_seed_4', type: 'expense', amount: 2340, date: isoDaysAgo(2, 18), accountId: 'acc_upi', sourceAccountId: null, destinationAccountId: null, category: 'Groceries', description: 'Weekly Household Groceries', receiptId: null, createdAt: isoDaysAgo(2, 18), updatedAt: isoDaysAgo(2, 18) },
-        { id: 'tx_seed_5', type: 'expense', amount: 320, date: isoDaysAgo(0, 9), accountId: 'acc_cash', sourceAccountId: null, destinationAccountId: null, category: 'Food & Dining', description: 'Breakfast & Coffee', receiptId: null, createdAt: isoDaysAgo(0, 9), updatedAt: isoDaysAgo(0, 9) },
-        { id: 'tx_seed_6', type: 'income', amount: 1200, date: isoDaysAgo(0, 12), accountId: 'acc_upi', sourceAccountId: null, destinationAccountId: null, category: 'Cashback & Refunds', description: 'UPI Cashback Reward', receiptId: null, createdAt: isoDaysAgo(0, 12), updatedAt: isoDaysAgo(0, 12) }
-      ],
-      budgets: [
-        { id: 'bud_1', category: 'Food & Dining', limitAmount: 6000 },
-        { id: 'bud_2', category: 'Groceries', limitAmount: 8000 },
-        { id: 'bud_3', category: 'Rent & Utilities', limitAmount: 18000 }
-      ],
+      transactions: [],
+      budgets: [],
       settings: { ...DEFAULT_SETTINGS }
     };
   }
@@ -60,19 +57,21 @@ const StorageService = (() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        state = createSeedState();
+        state = createInitialState();
         persist();
       } else {
         const parsed = JSON.parse(raw);
         state = {
-          accounts: Array.isArray(parsed.accounts) ? parsed.accounts : [],
+          accounts: Array.isArray(parsed.accounts) && parsed.accounts.length
+            ? parsed.accounts
+            : createInitialState().accounts,
           transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
           budgets: Array.isArray(parsed.budgets) ? parsed.budgets : [],
           settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) }
         };
       }
     } catch {
-      state = createSeedState();
+      state = createInitialState();
     }
   }
 
@@ -80,18 +79,62 @@ const StorageService = (() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
-      Utils.showToast('Storage full. Export a JSON backup.', 'error');
+      Utils.showToast('Storage limit reached. Please export a JSON backup.', 'error');
     }
   }
 
+  const getAccounts = () => [...state.accounts];
+  const getTransactions = () => [...state.transactions];
+  const getBudgets = () => [...state.budgets];
+  const getSettings = () => ({ ...state.settings });
+  const getFullSnapshot = () => JSON.parse(JSON.stringify(state));
+
+  function setAccounts(accounts) {
+    state.accounts = accounts;
+    persist();
+  }
+
+  function setTransactions(transactions) {
+    state.transactions = transactions;
+    persist();
+  }
+
+  function setBudgets(budgets) {
+    state.budgets = budgets;
+    persist();
+  }
+
+  function updateSettings(partial) {
+    state.settings = { ...state.settings, ...partial };
+    persist();
+  }
+
+  function replaceAllData(newSnapshot) {
+    state = {
+      accounts: newSnapshot.accounts || createInitialState().accounts,
+      transactions: newSnapshot.transactions || [],
+      budgets: newSnapshot.budgets || [],
+      settings: { ...DEFAULT_SETTINGS, ...(newSnapshot.settings || {}) }
+    };
+    persist();
+  }
+
+  function clearAllData() {
+    state = createInitialState();
+    persist();
+  }
+
+  // IndexedDB Receipt Storage
+  let dbPromise = null;
   function openReceiptDB() {
     if (dbPromise) return dbPromise;
     dbPromise = new Promise((resolve, reject) => {
       if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
       const req = indexedDB.open(IDB_NAME, 1);
       req.onupgradeneeded = (e) => {
-        if (!e.target.result.objectStoreNames.contains(IDB_STORE)) {
-          e.target.result.createObjectStore(IDB_STORE, { keyPath: 'id' });
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE, { keyPath: 'id' });
         }
       };
       req.onsuccess = () => resolve(req.result);
@@ -103,22 +146,28 @@ const StorageService = (() => {
     return dbPromise;
   }
 
-  async function saveReceipt(id, dataUrl, fileName = 'receipt.jpg') {
+  async function saveReceipt(receiptId, dataUrl, fileName = 'receipt.jpg') {
     const db = await openReceiptDB();
     return new Promise((resolve, reject) => {
       const tx = db.transaction(IDB_STORE, 'readwrite');
-      tx.objectStore(IDB_STORE).put({ id, dataUrl, fileName, savedAt: new Date().toISOString() });
-      tx.oncomplete = () => resolve(id);
+      tx.objectStore(IDB_STORE).put({
+        id: receiptId,
+        dataUrl,
+        fileName,
+        savedAt: new Date().toISOString()
+      });
+      tx.oncomplete = () => resolve(receiptId);
       tx.onerror = () => reject(tx.error);
     });
   }
 
-  async function getReceipt(id) {
-    if (!id) return null;
+  async function getReceipt(receiptId) {
+    if (!receiptId) return null;
     try {
       const db = await openReceiptDB();
       return new Promise((resolve) => {
-        const req = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(id);
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(receiptId);
         req.onsuccess = () => resolve(req.result || null);
         req.onerror = () => resolve(null);
       });
@@ -127,50 +176,34 @@ const StorageService = (() => {
     }
   }
 
-  async function deleteReceipt(id) {
-    if (!id) return;
+  async function deleteReceipt(receiptId) {
+    if (!receiptId) return;
     try {
       const db = await openReceiptDB();
       return new Promise((resolve) => {
         const tx = db.transaction(IDB_STORE, 'readwrite');
-        tx.objectStore(IDB_STORE).delete(id);
-        tx.oncomplete = resolve;
-        tx.onerror = resolve;
+        tx.objectStore(IDB_STORE).delete(receiptId);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
       });
-    } catch {}
+    } catch {
+      // Ignore cleanup error
+    }
   }
 
   return {
     init,
-    getAccounts: () => state.accounts,
-    getTransactions: () => state.transactions,
-    getBudgets: () => state.budgets,
-    getSettings: () => ({ ...state.settings }),
-    getFullSnapshot: () => JSON.parse(JSON.stringify(state)),
-    setAccounts: (accounts) => { state.accounts = [...accounts]; persist(); },
-    setTransactions: (transactions) => { state.transactions = [...transactions]; persist(); },
-    setBudgets: (budgets) => { state.budgets = [...budgets]; persist(); },
-    updateSettings: (partial) => { state.settings = { ...state.settings, ...partial }; persist(); },
-    replaceAllData: (snap) => {
-      state = {
-        accounts: Array.isArray(snap.accounts) ? snap.accounts : [],
-        transactions: Array.isArray(snap.transactions) ? snap.transactions : [],
-        budgets: Array.isArray(snap.budgets) ? snap.budgets : [],
-        settings: { ...DEFAULT_SETTINGS, ...(snap.settings || {}) }
-      };
-      persist();
-    },
-    resetToSampleData: () => { state = createSeedState(); persist(); },
-    clearAllData: () => {
-      const defId = Utils.generateId('acc');
-      state = {
-        accounts: [{ id: defId, name: 'Cash Wallet', accountType: 'Cash', openingBalance: 0, createdAt: new Date().toISOString() }],
-        transactions: [],
-        budgets: [],
-        settings: { ...state.settings, defaultAccount: defId }
-      };
-      persist();
-    },
+    getAccounts,
+    getTransactions,
+    getBudgets,
+    getSettings,
+    getFullSnapshot,
+    setAccounts,
+    setTransactions,
+    setBudgets,
+    updateSettings,
+    replaceAllData,
+    clearAllData,
     saveReceipt,
     getReceipt,
     deleteReceipt
