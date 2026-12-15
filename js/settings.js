@@ -280,11 +280,14 @@ const SettingsModule = (() => {
   }
 
   function bindEvents() {
-    // Topbar Theme Dropdown toggle
-    document.getElementById('theme-dropdown-btn')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleThemeDropdown();
-    });
+  //   // Topbar Theme Dropdown toggle
+  //   document.getElementById('topbar-theme-select')?.addEventListener('change', (e) => {
+  //     const chosen = e.target.value;
+  //     StorageService.updateSettings({ theme: chosen, accentColor: '' });
+  //     applySavedTheme();
+  //     const label = e.target.options[e.target.selectedIndex]?.text || chosen;
+  //     Utils.showToast(`Theme: ${label}`);
+  //   });
 
     // Theme selection inside dropdown menu
     document.getElementById('theme-dropdown-menu')?.addEventListener('click', (e) => {
