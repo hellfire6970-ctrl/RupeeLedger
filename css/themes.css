@@ -1,0 +1,350 @@
+/* ==========================================================================
+   RUPEELEDGER THEME ENGINE — 8 Curated Presets + System Auto
+   Dark:  Obsidian Indigo, Emerald Vault, Midnight Ocean, Crimson Noir, Amber Gold
+   Light: Alabaster Cobalt, Nordic Mint, Warm Sand
+   ========================================================================== */
+
+:root,
+[data-theme="obsidian-indigo"] {
+  color-scheme: dark;
+
+  --bg-app: #090b14;
+  --bg-surface: #111526;
+  --bg-surface-solid: #14192d;
+  --bg-surface-2: #192038;
+  --bg-surface-hover: #212a48;
+  --bg-input: #0d101e;
+  --bg-glass: rgba(15, 19, 34, 0.82);
+
+  --bg-glow: radial-gradient(600px circle at 12% 0%, rgba(99, 102, 241, 0.16), transparent 60%),
+             radial-gradient(500px circle at 92% 10%, rgba(168, 85, 247, 0.12), transparent 58%);
+
+  --hero-bg: linear-gradient(135deg, #171d38 0%, #111529 52%, #1d1738 100%);
+  --hero-border: rgba(129, 140, 248, 0.34);
+
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-default: rgba(148, 163, 184, 0.2);
+  --border-strong: rgba(129, 140, 248, 0.38);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent: #6366f1;
+  --accent-secondary: #8b5cf6;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(99, 102, 241, 0.16);
+  --accent-ring: 0 0 0 3px rgba(99, 102, 241, 0.28);
+  --accent-glow: 0 8px 24px rgba(99, 102, 241, 0.34);
+
+  --color-income: #10b981;
+  --color-income-bg: rgba(16, 185, 129, 0.14);
+  --color-income-border: rgba(16, 185, 129, 0.32);
+  --color-expense: #f43f5e;
+  --color-expense-bg: rgba(244, 63, 94, 0.14);
+  --color-expense-border: rgba(244, 63, 94, 0.32);
+  --color-transfer: #818cf8;
+  --color-transfer-bg: rgba(129, 140, 248, 0.14);
+  --color-warning: #f59e0b;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 4px 14px rgba(2, 6, 23, 0.32);
+  --shadow-md: 0 12px 32px rgba(2, 6, 23, 0.48);
+  --shadow-lg: 0 24px 56px rgba(2, 6, 23, 0.65);
+}
+
+/* 2. EMERALD VAULT (Luxe Private Banking Dark) */
+[data-theme="emerald-vault"] {
+  color-scheme: dark;
+
+  --bg-app: #07100e;
+  --bg-surface: #0e1c18;
+  --bg-surface-solid: #11221d;
+  --bg-surface-2: #152923;
+  --bg-surface-hover: #1c362e;
+  --bg-input: #0a1512;
+  --bg-glass: rgba(11, 23, 19, 0.84);
+
+  --bg-glow: radial-gradient(620px circle at 10% 0%, rgba(16, 185, 129, 0.16), transparent 60%),
+             radial-gradient(500px circle at 92% 12%, rgba(20, 184, 166, 0.12), transparent 58%);
+
+  --hero-bg: linear-gradient(135deg, #102a22 0%, #0d1d18 55%, #112b29 100%);
+  --hero-border: rgba(52, 211, 153, 0.32);
+
+  --border-subtle: rgba(110, 231, 183, 0.1);
+  --border-default: rgba(110, 231, 183, 0.18);
+  --border-strong: rgba(52, 211, 153, 0.38);
+
+  --text-primary: #f0fdf9;
+  --text-secondary: #94b8ad;
+  --text-muted: #5d8075;
+
+  --accent: #10b981;
+  --accent-secondary: #14b8a6;
+  --accent-contrast: #03150e;
+  --accent-soft: rgba(16, 185, 129, 0.16);
+  --accent-ring: 0 0 0 3px rgba(16, 185, 129, 0.28);
+  --accent-glow: 0 8px 24px rgba(16, 185, 129, 0.3);
+
+  --color-income: #34d399;
+  --color-transfer: #5eead4;
+  --color-transfer-bg: rgba(94, 234, 212, 0.14);
+}
+
+/* 3. MIDNIGHT OCEAN (Abyssal Navy & Cyan) */
+[data-theme="midnight-ocean"] {
+  color-scheme: dark;
+
+  --bg-app: #060d18;
+  --bg-surface: #0d192b;
+  --bg-surface-solid: #101f35;
+  --bg-surface-2: #14253f;
+  --bg-surface-hover: #1b3152;
+  --bg-input: #091322;
+  --bg-glass: rgba(10, 21, 38, 0.84);
+
+  --bg-glow: radial-gradient(620px circle at 14% 0%, rgba(14, 165, 233, 0.18), transparent 60%),
+             radial-gradient(500px circle at 88% 12%, rgba(59, 130, 246, 0.14), transparent 58%);
+
+  --hero-bg: linear-gradient(135deg, #102644 0%, #0c182c 55%, #0c263b 100%);
+  --hero-border: rgba(56, 189, 248, 0.34);
+
+  --border-subtle: rgba(125, 211, 252, 0.11);
+  --border-default: rgba(125, 211, 252, 0.2);
+  --border-strong: rgba(56, 189, 248, 0.4);
+
+  --text-primary: #f0f9ff;
+  --text-secondary: #93b4d4;
+  --text-muted: #5a7b9c;
+
+  --accent: #0ea5e9;
+  --accent-secondary: #3b82f6;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(14, 165, 233, 0.17);
+  --accent-ring: 0 0 0 3px rgba(14, 165, 233, 0.28);
+  --accent-glow: 0 8px 24px rgba(14, 165, 233, 0.34);
+
+  --color-transfer: #38bdf8;
+  --color-transfer-bg: rgba(56, 189, 248, 0.14);
+}
+
+/* 4. CRIMSON NOIR (Warm Obsidian & Rose) */
+[data-theme="crimson-noir"] {
+  color-scheme: dark;
+
+  --bg-app: #11090d;
+  --bg-surface: #1c1016;
+  --bg-surface-solid: #21131a;
+  --bg-surface-2: #281720;
+  --bg-surface-hover: #351f2b;
+  --bg-input: #150b10;
+  --bg-glass: rgba(24, 13, 19, 0.84);
+
+  --bg-glow: radial-gradient(600px circle at 12% 0%, rgba(244, 63, 94, 0.16), transparent 60%),
+             radial-gradient(500px circle at 88% 12%, rgba(236, 72, 153, 0.12), transparent 58%);
+
+  --hero-bg: linear-gradient(135deg, #321523 0%, #1c1016 55%, #2b1525 100%);
+  --hero-border: rgba(251, 113, 133, 0.34);
+
+  --border-subtle: rgba(253, 164, 175, 0.11);
+  --border-default: rgba(253, 164, 175, 0.2);
+  --border-strong: rgba(251, 113, 133, 0.4);
+
+  --text-primary: #fff1f2;
+  --text-secondary: #cfa3b1;
+  --text-muted: #8c6170;
+
+  --accent: #f43f5e;
+  --accent-secondary: #ec4899;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(244, 63, 94, 0.17);
+  --accent-ring: 0 0 0 3px rgba(244, 63, 94, 0.28);
+  --accent-glow: 0 8px 24px rgba(244, 63, 94, 0.34);
+
+  --color-transfer: #fda4af;
+  --color-transfer-bg: rgba(253, 164, 175, 0.14);
+}
+
+/* 5. AMBER GOLD (Espresso Onyx & Champagne Gold) */
+[data-theme="amber-gold"] {
+  color-scheme: dark;
+
+  --bg-app: #100d09;
+  --bg-surface: #1b1610;
+  --bg-surface-solid: #201a13;
+  --bg-surface-2: #272017;
+  --bg-surface-hover: #332a1e;
+  --bg-input: #14100b;
+  --bg-glass: rgba(24, 19, 14, 0.84);
+
+  --bg-glow: radial-gradient(620px circle at 12% 0%, rgba(245, 158, 11, 0.16), transparent 60%),
+             radial-gradient(500px circle at 90% 10%, rgba(234, 88, 12, 0.11), transparent 58%);
+
+  --hero-bg: linear-gradient(135deg, #302413 0%, #1b1610 55%, #2b1e11 100%);
+  --hero-border: rgba(251, 191, 36, 0.34);
+
+  --border-subtle: rgba(253, 230, 138, 0.11);
+  --border-default: rgba(253, 230, 138, 0.2);
+  --border-strong: rgba(251, 191, 36, 0.4);
+
+  --text-primary: #fefce8;
+  --text-secondary: #c9b99c;
+  --text-muted: #8a7b61;
+
+  --accent: #f59e0b;
+  --accent-secondary: #d97706;
+  --accent-contrast: #140f07;
+  --accent-soft: rgba(245, 158, 11, 0.17);
+  --accent-ring: 0 0 0 3px rgba(245, 158, 11, 0.28);
+  --accent-glow: 0 8px 24px rgba(245, 158, 11, 0.3);
+
+  --color-transfer: #fcd34d;
+  --color-transfer-bg: rgba(252, 211, 77, 0.14);
+}
+
+/* 6. ALABASTER COBALT (Clean Minimalist Light) */
+[data-theme="alabaster-cobalt"] {
+  color-scheme: light;
+
+  --bg-app: #f3f6fb;
+  --bg-surface: #ffffff;
+  --bg-surface-solid: #ffffff;
+  --bg-surface-2: #f8fafd;
+  --bg-surface-hover: #eef2f9;
+  --bg-input: #f1f5f9;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+
+  --bg-glow: radial-gradient(620px circle at 10% 0%, rgba(37, 99, 235, 0.08), transparent 58%),
+             radial-gradient(500px circle at 92% 8%, rgba(99, 102, 241, 0.07), transparent 55%);
+
+  --hero-bg: linear-gradient(135deg, #ffffff 0%, #f5f8ff 58%, #eef3ff 100%);
+  --hero-border: rgba(37, 99, 235, 0.22);
+
+  --border-subtle: rgba(15, 23, 42, 0.07);
+  --border-default: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(37, 99, 235, 0.3);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent: #2563eb;
+  --accent-secondary: #4f46e5;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --accent-ring: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  --accent-glow: 0 8px 22px rgba(37, 99, 235, 0.24);
+
+  --color-income: #059669;
+  --color-income-bg: rgba(5, 150, 105, 0.1);
+  --color-income-border: rgba(5, 150, 105, 0.25);
+  --color-expense: #dc2626;
+  --color-expense-bg: rgba(220, 38, 38, 0.1);
+  --color-expense-border: rgba(220, 38, 38, 0.25);
+  --color-transfer: #334155;
+  --color-transfer-bg: rgba(51, 65, 85, 0.1);
+  --color-warning: #d97706;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.14);
+}
+
+/* 7. NORDIC MINT (Airy Mist & Botanical Teal Light) */
+[data-theme="nordic-mint"] {
+  color-scheme: light;
+
+  --bg-app: #f0f6f4;
+  --bg-surface: #ffffff;
+  --bg-surface-solid: #ffffff;
+  --bg-surface-2: #f4faf8;
+  --bg-surface-hover: #e7f3ef;
+  --bg-input: #ebf3f0;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+
+  --bg-glow: radial-gradient(620px circle at 10% 0%, rgba(13, 148, 136, 0.1), transparent 58%),
+             radial-gradient(500px circle at 90% 8%, rgba(16, 185, 129, 0.08), transparent 55%);
+
+  --hero-bg: linear-gradient(135deg, #ffffff 0%, #f1fbf8 58%, #e4f7f1 100%);
+  --hero-border: rgba(13, 148, 136, 0.24);
+
+  --border-subtle: rgba(15, 42, 36, 0.07);
+  --border-default: rgba(15, 42, 36, 0.13);
+  --border-strong: rgba(13, 148, 136, 0.32);
+
+  --text-primary: #0b241f;
+  --text-secondary: #3f635c;
+  --text-muted: #64857e;
+
+  --accent: #0d9488;
+  --accent-secondary: #059669;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(13, 148, 136, 0.11);
+  --accent-ring: 0 0 0 3px rgba(13, 148, 136, 0.22);
+  --accent-glow: 0 8px 22px rgba(13, 148, 136, 0.24);
+
+  --color-income: #047857;
+  --color-income-bg: rgba(4, 120, 87, 0.1);
+  --color-income-border: rgba(4, 120, 87, 0.25);
+  --color-expense: #dc2626;
+  --color-expense-bg: rgba(220, 38, 38, 0.1);
+  --color-expense-border: rgba(220, 38, 38, 0.25);
+  --color-transfer: #115e59;
+  --color-transfer-bg: rgba(17, 94, 89, 0.1);
+  --color-warning: #d97706;
+
+  --shadow-xs: 0 1px 2px rgba(11, 36, 31, 0.05);
+  --shadow-sm: 0 4px 12px rgba(11, 36, 31, 0.05);
+  --shadow-md: 0 10px 28px rgba(11, 36, 31, 0.08);
+  --shadow-lg: 0 20px 48px rgba(11, 36, 31, 0.14);
+}
+
+/* 8. WARM SAND (Editorial Ivory & Terracotta Light) */
+[data-theme="warm-sand"] {
+  color-scheme: light;
+
+  --bg-app: #f8f4ee;
+  --bg-surface: #ffffff;
+  --bg-surface-solid: #ffffff;
+  --bg-surface-2: #fcf9f5;
+  --bg-surface-hover: #f3ece2;
+  --bg-input: #f2ece3;
+  --bg-glass: rgba(255, 253, 250, 0.88);
+
+  --bg-glow: radial-gradient(620px circle at 10% 0%, rgba(217, 119, 6, 0.1), transparent 58%),
+             radial-gradient(500px circle at 92% 10%, rgba(234, 88, 12, 0.08), transparent 55%);
+
+  --hero-bg: linear-gradient(135deg, #ffffff 0%, #fdf8f0 58%, #faeede 100%);
+  --hero-border: rgba(217, 119, 6, 0.26);
+
+  --border-subtle: rgba(41, 28, 14, 0.07);
+  --border-default: rgba(41, 28, 14, 0.13);
+  --border-strong: rgba(217, 119, 6, 0.34);
+
+  --text-primary: #1c150e;
+  --text-secondary: #62503e;
+  --text-muted: #8a7662;
+
+  --accent: #d97706;
+  --accent-secondary: #ea580c;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(217, 119, 6, 0.12);
+  --accent-ring: 0 0 0 3px rgba(217, 119, 6, 0.22);
+  --accent-glow: 0 8px 22px rgba(217, 119, 6, 0.24);
+
+  --color-income: #15803d;
+  --color-income-bg: rgba(21, 128, 61, 0.1);
+  --color-income-border: rgba(21, 128, 61, 0.25);
+  --color-expense: #dc2626;
+  --color-expense-bg: rgba(220, 38, 38, 0.1);
+  --color-expense-border: rgba(220, 38, 38, 0.25);
+  --color-transfer: #78350f;
+  --color-transfer-bg: rgba(120, 53, 15, 0.1);
+  --color-warning: #b45309;
+
+  --shadow-xs: 0 1px 2px rgba(41, 28, 14, 0.05);
+  --shadow-sm: 0 4px 12px rgba(41, 28, 14, 0.05);
+  --shadow-md: 0 10px 28px rgba(41, 28, 14, 0.08);
+  --shadow-lg: 0 20px 48px rgba(41, 28, 14, 0.14);
+}

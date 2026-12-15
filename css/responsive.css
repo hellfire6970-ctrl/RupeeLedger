@@ -1,0 +1,147 @@
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Mobile-First -> Tablet -> Desktop)
+   ========================================================================== */
+
+@media (max-width: 400px) {
+  .form-row-2 { grid-template-columns: 1fr; }
+  .hero-amount { font-size: 1.9rem; }
+}
+
+@media (min-width: 520px) {
+  .theme-trigger-label { display: inline; }
+  .acc-slide-card { flex: 0 0 250px; }
+}
+
+@media (min-width: 640px) {
+  .modal-backdrop { align-items: center; padding: 1rem; }
+  .modal-card { border-radius: 20px; }
+  .hero-metrics-grid { grid-template-columns: repeat(3, 1fr); }
+  .accounts-grid { grid-template-columns: repeat(2, 1fr); }
+  .kpi-grid-6 { grid-template-columns: repeat(3, 1fr); }
+  .report-filters-row { grid-template-columns: repeat(3, 1fr); }
+  .theme-cards-row { grid-template-columns: repeat(3, 1fr); }
+  .backup-btn-grid { grid-template-columns: repeat(2, 1fr); }
+  .slider-controls { display: inline-flex; }
+}
+
+@media (min-width: 900px) {
+  .bottom-nav { display: contents; }
+  .bottom-nav-item { display: none; }
+
+  .bottom-nav-center-slot {
+    position: fixed;
+    right: 2rem;
+    bottom: 2rem;
+    width: auto;
+    height: auto;
+    z-index: 45;
+  }
+
+  .fab-wrapper {
+    position: static;
+    transform: none;
+    align-items: flex-end;
+  }
+
+  .main-container { padding-bottom: 2.5rem; }
+
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 246px;
+    background-color: var(--bg-surface);
+    border-right: 1px solid var(--border-subtle);
+    padding: 1rem 0.75rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    transition: width 0.18s ease;
+    flex-shrink: 0;
+  }
+
+  .sidebar.collapsed { width: 72px; }
+  .sidebar.collapsed .logo-text,
+  .sidebar.collapsed .nav-item span,
+  .sidebar.collapsed .sidebar-footer { display: none; }
+  .sidebar.collapsed .sidebar-collapse-btn svg { transform: rotate(180deg); }
+
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.25rem 0.35rem 1.1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 0.9rem;
+  }
+
+  .logo-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+    color: var(--accent-contrast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--accent-glow);
+  }
+
+  .logo-text { font-weight: 850; font-size: 1.02rem; letter-spacing: -0.02em; flex: 1; }
+  .sidebar-nav { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.72rem;
+    padding: 0.68rem 0.8rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.89rem;
+    color: var(--text-secondary);
+    text-align: left;
+    transition: background-color 0.13s ease, color 0.13s ease;
+  }
+
+  .nav-item:hover { background-color: var(--bg-surface-hover); color: var(--text-primary); }
+  .nav-item.active {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .sidebar-footer {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .utility-pill-btn {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border-radius: 10px;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-default);
+    font-size: 0.81rem;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .utility-pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-top { flex-direction: row; align-items: center; justify-content: space-between; }
+  .dashboard-charts-grid, .reports-charts-grid, .reports-tables-grid, .settings-grid { grid-template-columns: repeat(2, 1fr); }
+  .full-span { grid-column: 1 / -1; }
+  .accounts-grid { grid-template-columns: repeat(3, 1fr); }
+  .kpi-grid-6 { grid-template-columns: repeat(6, 1fr); }
+  .theme-cards-row { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media print {
+  .sidebar, .bottom-nav, .bottom-nav-center-slot, .fab-wrapper, .topbar, .export-actions-row, .report-filters-row { display: none !important; }
+  .main-container { padding: 0 !important; }
+  body { background: #ffffff !important; color: #000000 !important; }
+  body::before { display: none !important; }
+  .card { box-shadow: none !important; border: 1px solid #cccccc !important; break-inside: avoid; }
+}
