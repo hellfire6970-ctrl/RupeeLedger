@@ -1,49 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="obsidian-indigo">
+<html lang="en" data-theme="ultraviolet">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RupeeLedger — Personal Cash Book</title>
-  <!-- Pre-paint theme bootstrapper (prevents flash of wrong theme) -->
-  <script>
-    (function () {
-      try {
-        var raw = localStorage.getItem('rupeeledger_personal_v1');
-        var saved = raw ? (JSON.parse(raw).settings || {}).theme : 'obsidian-indigo';
-        var legacy = {
-          'ultraviolet': 'obsidian-indigo',
-          'sunny-citrus': 'warm-sand',
-          'cyber-aurora': 'midnight-ocean',
-          'sunset-magenta': 'crimson-noir',
-          'frost-cobalt': 'alabaster-cobalt'
-        };
-        var t = legacy[saved] || saved || 'obsidian-indigo';
-        if (t === 'system') {
-          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-            ? 'obsidian-indigo'
-            : 'alabaster-cobalt';
-        }
-        document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
-    })();
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D091F" />
+  <title>RupeeLedger</title>
   <link rel="stylesheet" href="css/themes.css" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
 
-  <!-- PIN Lock Overlay (UI Prototype Demonstration Only) -->
+  <!-- PIN Lock Overlay -->
   <div id="pin-lock-screen" class="pin-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pin-title">
-    <div class="pin-card">
+    <div class="pin-card glass-surface">
       <div class="brand-badge">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <rect x="3" y="11" width="18" height="11" rx="2"></rect>
           <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
         </svg>
       </div>
-      <h2 id="pin-title">Vault Locked</h2>
-      <p class="muted-text">Enter 4-digit PIN (Prototype UI Demo)</p>
+      <h2 id="pin-title">App Locked</h2>
+      <p class="muted-text">Enter your 4-digit PIN to continue</p>
       <div class="pin-dots" id="pin-dots"><span></span><span></span><span></span><span></span></div>
       <p id="pin-error" class="error-text hidden">Incorrect PIN. Try again.</p>
       <div class="pin-keypad" id="pin-keypad">
@@ -60,16 +38,15 @@
         <button type="button" data-key="0">0</button>
         <button type="button" data-key="back">⌫</button>
       </div>
-      <p class="pin-disclaimer">Prototype UI demonstration for future Android Keystore / Biometric lock.</p>
     </div>
   </div>
 
   <div class="app-shell">
     <!-- Desktop Collapsible Sidebar -->
-    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+    <aside class="sidebar glass-surface" id="sidebar" aria-label="Primary Navigation">
       <div class="sidebar-header">
         <div class="logo-mark">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
             <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
             <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
             <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
@@ -77,7 +54,7 @@
         </div>
         <span class="logo-text">RupeeLedger</span>
         <button type="button" id="sidebar-toggle" class="icon-btn sidebar-collapse-btn" title="Toggle Sidebar" aria-label="Toggle Sidebar">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
         </button>
@@ -85,7 +62,7 @@
 
       <nav class="sidebar-nav">
         <button type="button" class="nav-item active" data-view="dashboard">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
             <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
             <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
@@ -94,7 +71,7 @@
           <span>Dashboard</span>
         </button>
         <button type="button" class="nav-item" data-view="transactions">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="8" y1="6" x2="21" y2="6"></line>
             <line x1="8" y1="12" x2="21" y2="12"></line>
             <line x1="8" y1="18" x2="21" y2="18"></line>
@@ -105,14 +82,14 @@
           <span>History</span>
         </button>
         <button type="button" class="nav-item" data-view="accounts">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
             <line x1="2" y1="10" x2="22" y2="10"></line>
           </svg>
           <span>Accounts</span>
         </button>
         <button type="button" class="nav-item" data-view="reports">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="18" y1="20" x2="18" y2="10"></line>
             <line x1="12" y1="20" x2="12" y2="4"></line>
             <line x1="6" y1="20" x2="6" y2="14"></line>
@@ -120,7 +97,7 @@
           <span>Reports</span>
         </button>
         <button type="button" class="nav-item" data-view="settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
@@ -129,15 +106,13 @@
       </nav>
 
       <div class="sidebar-footer">
-        <button type="button" class="btn btn-primary" data-quick-tx="expense">+ New Entry</button>
         <button type="button" class="utility-pill-btn" data-open-budgets>Monthly Budgets</button>
       </div>
     </aside>
 
     <!-- Main Workspace -->
     <div class="main-container">
-      <!-- Top App Bar -->
-      <header class="topbar">
+      <!-- <header class="topbar">
         <div class="mobile-brand">
           <span class="mobile-logo-orb"></span>
           <h1 id="page-title">Dashboard</h1>
@@ -149,35 +124,59 @@
             </svg>
             <span>Budgets</span>
           </button>
-
-          <!-- Interactive Theme Picker Dropdown -->
-          <div class="theme-dropdown-wrap" id="theme-dropdown-wrap">
-            <button type="button" class="theme-trigger-btn" id="theme-dropdown-btn" aria-haspopup="menu" aria-expanded="false" title="Change Theme">
-              <span class="theme-dot" id="theme-btn-swatch"></span>
-              <span class="theme-trigger-label" id="theme-btn-label">Theme</span>
-              <svg class="theme-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <div class="theme-dropdown-menu hidden" id="theme-dropdown-menu" role="menu"></div>
-          </div>
-
-          <button type="button" class="icon-btn topbar-settings-btn" data-view="settings" title="Settings" aria-label="Settings">
+          <button type="button" class="icon-btn" id="quick-theme-cycle" title="Switch Theme" aria-label="Switch Theme">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn topbar-settings-btn" data-view="settings" title="Settings" aria-label="Settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
               <circle cx="12" cy="12" r="3"></circle>
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
             </svg>
           </button>
         </div>
+      </header> -->
+
+
+      <header class="topbar">
+        <div class="mobile-brand">
+          <span class="mobile-logo-orb"></span>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="chip-btn" data-open-budgets title="Monthly Budgets" id="topbar-budgets-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+            <span>Budgets</span>
+          </button>
+
+
+          <!-- Settings Gear Button (Hidden when Settings is open) -->
+          <button type="button" class="icon-btn topbar-settings-btn" data-view="settings" id="topbar-settings-btn" title="Settings" aria-label="Settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+
+          <!-- Close Settings Cross Button (Shown only when Settings is open) -->
+          <button type="button" class="icon-btn hidden" id="close-settings-btn" title="Close Settings" aria-label="Close Settings">
+            ✕
+          </button>
+        </div>
       </header>
 
-      <!-- Scrollable Content Views -->
-      <main class="content-area">
 
-        <!-- ==================== 1. DASHBOARD VIEW ==================== -->
+
+
+
+      <main class="content-area">
+        <!-- 1. DASHBOARD VIEW -->
         <section id="view-dashboard" class="view-section active">
           <div class="filter-strip">
-            <div class="segmented-control" id="dashboard-range-tabs" role="tablist">
+            <div class="segmented-control glass-surface" id="dashboard-range-tabs" role="tablist">
               <button type="button" class="seg-btn" data-range="today">Today</button>
               <button type="button" class="seg-btn" data-range="week">Week</button>
               <button type="button" class="seg-btn active" data-range="month">Month</button>
@@ -186,21 +185,18 @@
             </div>
             <div class="custom-date-inputs hidden" id="dashboard-custom-dates">
               <input type="date" id="dash-start-date" aria-label="Start Date" />
-              <span class="muted-text">to</span>
+              <span>to</span>
               <input type="date" id="dash-end-date" aria-label="End Date" />
               <button type="button" class="btn btn-sm btn-primary" id="dash-apply-custom">Apply</button>
             </div>
           </div>
 
-          <!-- Hero Balance Card -->
-          <div class="hero-balance-card">
+          <div class="hero-balance-card glass-surface">
+            <div class="hero-gloss-sheen"></div>
             <div class="hero-top">
               <div>
-                <span class="eyebrow">Total Personal Balance</span>
-                <div class="hero-amount-row">
-                  <h2 class="hero-amount" id="dash-total-balance">₹0.00</h2>
-                  <span class="hero-net-pill" id="dash-range-net">Net ₹0.00</span>
-                </div>
+                <span class="eyebrow">Total Balance</span>
+                <h2 class="hero-amount" id="dash-total-balance">₹0.00</h2>
               </div>
               <div class="quick-actions-row">
                 <button type="button" class="qa-btn qa-income" data-quick-tx="income">+ Income</button>
@@ -237,33 +233,14 @@
             </div>
           </div>
 
-          <!-- Accounts Overview (Horizontal Slide Mode Carousel) -->
           <div class="section-header-row">
             <h3>Accounts Overview</h3>
-            <div class="section-actions">
-              <div class="slider-controls">
-                <button type="button" class="slider-nav-btn" id="dash-acc-prev" aria-label="Slide Left">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                  </svg>
-                </button>
-                <button type="button" class="slider-nav-btn" id="dash-acc-next" aria-label="Slide Right">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                  </svg>
-                </button>
-              </div>
-              <button type="button" class="link-btn" data-nav-target="accounts">Manage All →</button>
-            </div>
+            <button type="button" class="link-btn" data-nav-target="accounts">Manage All →</button>
           </div>
-          <div class="accounts-slider-shell">
-            <div class="accounts-slider-track" id="dash-accounts-list"></div>
-            <div class="slider-dots" id="dash-accounts-dots"></div>
-          </div>
+          <div class="accounts-overview-grid" id="dash-accounts-list"></div>
 
-          <!-- Charts Row -->
           <div class="dashboard-charts-grid">
-            <div class="card">
+            <div class="card glass-surface">
               <div class="card-header">
                 <h3>Income vs Expense</h3>
                 <span class="badge-subtle" id="dash-chart-period-badge">Month</span>
@@ -271,7 +248,7 @@
               <div class="chart-container" id="dash-inc-exp-chart"></div>
             </div>
 
-            <div class="card">
+            <div class="card glass-surface">
               <div class="card-header">
                 <h3>Spending Overview</h3>
                 <span class="badge-subtle">Top Categories</span>
@@ -280,23 +257,21 @@
             </div>
           </div>
 
-          <!-- Budget Alert Banner -->
-          <div id="dash-budget-preview" class="card hidden"></div>
+          <div id="dash-budget-preview" class="card glass-surface hidden"></div>
 
-          <!-- Recent Transactions -->
           <div class="section-header-row">
             <h3>Recent Activity</h3>
             <button type="button" class="link-btn" data-nav-target="transactions">View All →</button>
           </div>
-          <div class="card list-card" id="dash-recent-transactions"></div>
+          <div class="card glass-surface list-card" id="dash-recent-transactions"></div>
         </section>
 
-        <!-- ==================== 2. TRANSACTIONS VIEW ==================== -->
+        <!-- 2. TRANSACTIONS VIEW -->
         <section id="view-transactions" class="view-section">
-          <div class="card">
+          <div class="card glass-surface">
             <div class="search-bar-row">
               <div class="search-input-wrap">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <circle cx="11" cy="11" r="8"></circle>
                   <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
@@ -346,7 +321,7 @@
             </div>
           </div>
 
-          <div class="filtered-summary-bar">
+          <div class="filtered-summary-bar glass-surface">
             <span>Showing <strong id="tx-count-badge">0</strong> entries</span>
             <div class="filtered-totals">
               <span class="text-income">In: <strong id="tx-sum-in">₹0</strong></span>
@@ -357,9 +332,10 @@
           <div id="tx-grouped-list"></div>
         </section>
 
-        <!-- ==================== 3. ACCOUNTS VIEW ==================== -->
+        <!-- 3. ACCOUNTS VIEW -->
         <section id="view-accounts" class="view-section">
-          <div class="hero-balance-card">
+          <div class="hero-balance-card glass-surface">
+            <div class="hero-gloss-sheen"></div>
             <div class="hero-top">
               <div>
                 <span class="eyebrow">Combined Account Balance</span>
@@ -374,7 +350,7 @@
 
           <div class="accounts-grid" id="accounts-cards-grid"></div>
 
-          <div id="account-ledger-panel" class="card hidden">
+          <div id="account-ledger-panel" class="card glass-surface hidden">
             <div class="card-header">
               <div>
                 <h3 id="account-ledger-title">Account History</h3>
@@ -386,9 +362,9 @@
           </div>
         </section>
 
-        <!-- ==================== 4. REPORTS VIEW ==================== -->
+        <!-- 4. REPORTS VIEW -->
         <section id="view-reports" class="view-section">
-          <div class="card">
+          <div class="card glass-surface">
             <div class="report-filters-row">
               <div class="form-group">
                 <label for="report-period">Period</label>
@@ -417,7 +393,7 @@
 
             <div class="custom-date-inputs hidden" id="report-custom-dates">
               <input type="date" id="report-start-date" />
-              <span class="muted-text">to</span>
+              <span>to</span>
               <input type="date" id="report-end-date" />
               <button type="button" class="btn btn-sm btn-primary" id="report-apply-custom">Update</button>
             </div>
@@ -430,54 +406,72 @@
           </div>
 
           <div class="kpi-grid-6">
-            <div class="card kpi-box"><span class="stat-label">Income</span><strong class="stat-val text-income" id="rep-total-inc">₹0</strong></div>
-            <div class="card kpi-box"><span class="stat-label">Expenses</span><strong class="stat-val text-expense" id="rep-total-exp">₹0</strong></div>
-            <div class="card kpi-box"><span class="stat-label">Net Savings</span><strong class="stat-val" id="rep-net-bal">₹0</strong></div>
-            <div class="card kpi-box"><span class="stat-label">Entries</span><strong class="stat-val" id="rep-tx-count">0</strong></div>
-            <div class="card kpi-box"><span class="stat-label">Peak Expense</span><strong class="stat-val text-expense" id="rep-max-exp">₹0</strong></div>
-            <div class="card kpi-box"><span class="stat-label">Avg Daily Spend</span><strong class="stat-val" id="rep-avg-daily">₹0</strong></div>
+            <div class="card glass-surface kpi-box"><span class="stat-label">Income</span><strong class="stat-val text-income" id="rep-total-inc">₹0</strong></div>
+            <div class="card glass-surface kpi-box"><span class="stat-label">Expenses</span><strong class="stat-val text-expense" id="rep-total-exp">₹0</strong></div>
+            <div class="card glass-surface kpi-box"><span class="stat-label">Net Savings</span><strong class="stat-val" id="rep-net-bal">₹0</strong></div>
+            <div class="card glass-surface kpi-box"><span class="stat-label">Entries</span><strong class="stat-val" id="rep-tx-count">0</strong></div>
+            <div class="card glass-surface kpi-box"><span class="stat-label">Peak Expense</span><strong class="stat-val text-expense" id="rep-max-exp">₹0</strong></div>
+            <div class="card glass-surface kpi-box"><span class="stat-label">Avg Daily Spend</span><strong class="stat-val" id="rep-avg-daily">₹0</strong></div>
           </div>
 
           <div class="reports-charts-grid">
-            <div class="card"><div class="card-header"><h3>Income vs Expense</h3></div><div class="chart-container" id="rep-bar-chart"></div></div>
-            <div class="card"><div class="card-header"><h3>Category Breakdown</h3></div><div class="chart-container" id="rep-doughnut-chart"></div></div>
-            <div class="card"><div class="card-header"><h3>6-Month Spending Trend</h3></div><div class="chart-container" id="rep-trend-chart"></div></div>
-            <div class="card"><div class="card-header"><h3>Account Balances</h3></div><div class="chart-container" id="rep-account-chart"></div></div>
+            <div class="card glass-surface"><div class="card-header"><h3>Income vs Expense</h3></div><div class="chart-container" id="rep-bar-chart"></div></div>
+            <div class="card glass-surface"><div class="card-header"><h3>Category Breakdown</h3></div><div class="chart-container" id="rep-doughnut-chart"></div></div>
+            <div class="card glass-surface"><div class="card-header"><h3>6-Month Spending Trend</h3></div><div class="chart-container" id="rep-trend-chart"></div></div>
+            <div class="card glass-surface"><div class="card-header"><h3>Account Balances</h3></div><div class="chart-container" id="rep-account-chart"></div></div>
           </div>
 
           <div class="reports-tables-grid">
-            <div class="card"><div class="card-header"><h3>Category Summary</h3></div><div class="table-responsive" id="rep-category-table"></div></div>
-            <div class="card"><div class="card-header"><h3>Account Summary</h3></div><div class="table-responsive" id="rep-account-table"></div></div>
+            <div class="card glass-surface"><div class="card-header"><h3>Category Summary</h3></div><div class="table-responsive" id="rep-category-table"></div></div>
+            <div class="card glass-surface"><div class="card-header"><h3>Account Summary</h3></div><div class="table-responsive" id="rep-account-table"></div></div>
           </div>
         </section>
 
-        <!-- ==================== 5. SETTINGS VIEW ==================== -->
+        <!-- 5. SETTINGS VIEW -->
         <section id="view-settings" class="view-section">
           <div class="settings-grid">
 
-            <!-- Curated Theme Gallery -->
-            <div class="card full-span">
-              <h3>Appearance & Themes</h3>
-              <p class="muted-text">Choose from 8 curated light & dark themes, or follow your device automatically.</p>
-
-              <div class="theme-cards-row" id="theme-selector-cards"></div>
+            <div class="card glass-surface full-span">
+              <h3>Themes</h3>
+              <div class="theme-cards-row" id="theme-selector-cards">
+                <button type="button" class="theme-preset-card" data-theme-choice="ultraviolet">
+                  <span class="swatch" style="background:linear-gradient(135deg,#130A2A,#A855F7);"></span>
+                  <strong>Ultraviolet Gloss</strong>
+                </button>
+                <button type="button" class="theme-preset-card" data-theme-choice="sunny-citrus">
+                  <span class="swatch" style="background:linear-gradient(135deg,#FEF3C7,#F59E0B);"></span>
+                  <strong>Sunny Citrus</strong>
+                </button>
+                <button type="button" class="theme-preset-card" data-theme-choice="cyber-aurora">
+                  <span class="swatch" style="background:linear-gradient(135deg,#06131A,#06B6D4);"></span>
+                  <strong>Cyber Aurora</strong>
+                </button>
+                <button type="button" class="theme-preset-card" data-theme-choice="sunset-magenta">
+                  <span class="swatch" style="background:linear-gradient(135deg,#1E0B1D,#EC4899);"></span>
+                  <strong>Sunset Magenta</strong>
+                </button>
+                <button type="button" class="theme-preset-card" data-theme-choice="frost-cobalt">
+                  <span class="swatch" style="background:linear-gradient(135deg,#DBEAFE,#2563EB);"></span>
+                  <strong>Frost Cobalt</strong>
+                </button>
+                <button type="button" class="theme-preset-card" data-theme-choice="system">
+                  <span class="swatch" style="background:linear-gradient(90deg,#FEF3C7 50%,#130A2A 50%);"></span>
+                  <strong>System Default</strong>
+                </button>
+              </div>
 
               <div class="setting-row">
-                <div>
-                  <label for="setting-accent-color"><strong>Custom Accent Override</strong></label>
-                  <small class="muted-text" style="display:block;">Personalize highlight & button color with auto-contrast</small>
-                </div>
+                <label for="setting-accent-color">Custom Accent Color</label>
                 <div class="accent-controls">
-                  <input type="color" id="setting-accent-color" value="#6366f1" />
+                  <input type="color" id="setting-accent-color" value="#A855F7" />
                   <button type="button" class="btn btn-sm btn-ghost" id="reset-accent-btn">Reset</button>
                 </div>
               </div>
             </div>
 
-            <!-- Regional & Personal Defaults -->
-            <div class="card">
-              <h3>Preferences & Defaults</h3>
-              <div class="form-group" style="margin-top:0.75rem;">
+            <div class="card glass-surface">
+              <h3>Preferences</h3>
+              <div class="form-group">
                 <label for="setting-currency">Currency Symbol</label>
                 <select id="setting-currency">
                   <option value="₹">Indian Rupee (₹)</option>
@@ -489,8 +483,8 @@
               <div class="form-group">
                 <label for="setting-number-format">Number Formatting</label>
                 <select id="setting-number-format">
-                  <option value="en-IN">Indian System (1,25,000.00)</option>
-                  <option value="en-US">International System (125,000.00)</option>
+                  <option value="en-IN">Indian (1,25,000.00)</option>
+                  <option value="en-US">International (125,000.00)</option>
                 </select>
               </div>
               <div class="form-group">
@@ -511,14 +505,10 @@
               </div>
             </div>
 
-            <!-- App Lock & Budgets -->
-            <div class="card">
-              <h3>App Lock & Budgets</h3>
-              <div class="setting-row" style="margin-top:0.5rem;">
-                <div>
-                  <strong>Prototype PIN Lock</strong>
-                  <small class="muted-text" style="display:block;">UI demonstration only — not encrypted storage</small>
-                </div>
+            <div class="card glass-surface">
+              <h3>Security & Budgets</h3>
+              <div class="setting-row">
+                <strong>PIN Lock</strong>
                 <label class="switch">
                   <input type="checkbox" id="setting-pin-enabled" />
                   <span class="slider"></span>
@@ -526,7 +516,7 @@
               </div>
 
               <div class="form-group hidden" id="pin-setup-box">
-                <label for="setting-pin-code">4-Digit Demo PIN</label>
+                <label for="setting-pin-code">4-Digit PIN</label>
                 <div class="form-row-2">
                   <input type="password" id="setting-pin-code" maxlength="4" pattern="\d{4}" placeholder="e.g. 1234" />
                   <button type="button" class="btn btn-sm btn-primary" id="save-pin-btn">Save PIN</button>
@@ -538,37 +528,25 @@
               </div>
             </div>
 
-            <!-- Backup & Data Management -->
-            <div class="card full-span">
-              <h3>Local Backup & Data Management</h3>
-              <p class="muted-text">Download or restore your personal ledger state as a local JSON file.</p>
+            <div class="card glass-surface full-span">
+              <h3>Backup & Storage</h3>
               <div class="backup-btn-grid">
-                <button type="button" class="btn btn-primary" id="backup-export-json">Download JSON Backup</button>
+                <button type="button" class="btn btn-primary" id="backup-export-json">Export JSON Backup</button>
                 <label class="btn btn-secondary">
-                  Restore from JSON Backup
+                  Restore JSON Backup
                   <input type="file" id="backup-import-json" accept=".json,application/json" hidden />
                 </label>
-                <button type="button" class="btn btn-outline-danger" id="load-sample-data-btn">Load Sample Data</button>
-                <button type="button" class="btn btn-danger" id="clear-all-data-btn">Clear All Data</button>
+                <button type="button" class="btn btn-danger" id="clear-all-data-btn">Reset All Data</button>
               </div>
-            </div>
-
-            <!-- About & Privacy -->
-            <div class="card full-span">
-              <h3>About RupeeLedger & Privacy</h3>
-              <p class="muted-text" style="margin-top:0.35rem;">
-                <strong>RupeeLedger (Personal Finance Prototype v2.0)</strong> is an offline-first, ad-free personal cash book blueprint. All records remain locally on your device in <code>LocalStorage</code> and receipt images in <code>IndexedDB</code>.
-              </p>
             </div>
 
           </div>
         </section>
-
       </main>
     </div>
 
-    <!-- Mobile Bottom Navigation Bar: 4 Tabs + Center FAB (+) -->
-    <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="bottom-nav glass-surface" aria-label="Mobile Navigation">
       <button type="button" class="bottom-nav-item active" data-view="dashboard">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
           <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
@@ -599,7 +577,7 @@
             <button type="button" class="fab-sub-btn fab-transfer" data-fab-action="transfer">⇄ Transfer</button>
           </div>
           <button type="button" class="fab-main" id="fab-main-btn" aria-label="Add Transaction" aria-expanded="false">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
             </svg>
@@ -626,11 +604,9 @@
     </nav>
   </div>
 
-  <!-- ==================== MODALS ==================== -->
-
-  <!-- 1. Add / Edit Transaction Modal -->
+  <!-- MODALS -->
   <div class="modal-backdrop hidden" id="tx-modal" role="dialog" aria-modal="true" aria-labelledby="tx-modal-title">
-    <div class="modal-card">
+    <div class="modal-card glass-surface">
       <div class="modal-header">
         <h3 id="tx-modal-title">New Transaction</h3>
         <button type="button" class="icon-btn" data-close-modal="tx-modal" aria-label="Close">✕</button>
@@ -646,7 +622,7 @@
         </div>
 
         <div class="form-group">
-          <label for="tx-amount">Amount (<span class="currency-symbol-label">₹</span>) *</label>
+          <label for="tx-amount">Amount (₹) *</label>
           <input type="number" id="tx-amount" step="0.01" min="0.01" placeholder="0.00" required class="amount-input-lg" />
         </div>
 
@@ -680,7 +656,7 @@
 
         <div class="form-group">
           <label for="tx-description">Description / Notes</label>
-          <input type="text" id="tx-description" maxlength="140" placeholder="e.g., Groceries, Coffee, Salary, UPI transfer..." />
+          <input type="text" id="tx-description" maxlength="140" placeholder="e.g., Groceries, Coffee, Salary..." />
         </div>
 
         <div class="form-group" id="tx-receipt-group">
@@ -688,7 +664,7 @@
           <div class="receipt-upload-box">
             <input type="file" id="tx-receipt-input" accept="image/*" hidden />
             <button type="button" class="btn btn-secondary btn-sm" id="tx-choose-receipt-btn">Attach Receipt</button>
-            <span class="muted-text" id="tx-receipt-filename">Stored locally in IndexedDB</span>
+            <span class="muted-text" id="tx-receipt-filename">No file attached</span>
           </div>
           <div id="tx-receipt-preview-wrap" class="receipt-preview-wrap hidden">
             <img id="tx-receipt-preview-img" alt="Receipt Preview" />
@@ -703,18 +679,17 @@
 
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="tx-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="tx-submit-btn">Save Transaction</button>
+          <button type="submit" class="btn btn-primary" id="tx-submit-btn">Save</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 2. Transaction Details Modal -->
   <div class="modal-backdrop hidden" id="tx-detail-modal" role="dialog" aria-modal="true">
-    <div class="modal-card">
+    <div class="modal-card glass-surface">
       <div class="modal-header">
         <h3>Transaction Details</h3>
-        <button type="button" class="icon-btn" data-close-modal="tx-detail-modal" aria-label="Close">✕</button>
+        <button type="button" class="icon-btn" data-close-modal="tx-detail-modal">✕</button>
       </div>
       <div id="tx-detail-body"></div>
       <div class="modal-footer">
@@ -725,18 +700,17 @@
     </div>
   </div>
 
-  <!-- 3. Add / Edit Account Modal -->
   <div class="modal-backdrop hidden" id="account-modal" role="dialog" aria-modal="true">
-    <div class="modal-card">
+    <div class="modal-card glass-surface">
       <div class="modal-header">
         <h3 id="account-modal-title">Add Account</h3>
-        <button type="button" class="icon-btn" data-close-modal="account-modal" aria-label="Close">✕</button>
+        <button type="button" class="icon-btn" data-close-modal="account-modal">✕</button>
       </div>
       <form id="account-form" novalidate>
         <input type="hidden" id="acc-id" />
         <div class="form-group">
           <label for="acc-name">Account Name *</label>
-          <input type="text" id="acc-name" maxlength="40" placeholder="e.g., Cash Wallet, Bank Account, Savings" required />
+          <input type="text" id="acc-name" maxlength="40" placeholder="e.g., Cash Wallet, Bank Account" required />
         </div>
         <div class="form-group">
           <label for="acc-type">Account Type *</label>
@@ -749,7 +723,7 @@
           </select>
         </div>
         <div class="form-group">
-          <label for="acc-opening">Opening Balance (<span class="currency-symbol-label">₹</span>)</label>
+          <label for="acc-opening">Opening Balance (₹)</label>
           <input type="number" id="acc-opening" step="0.01" value="0" />
         </div>
         <p id="acc-form-error" class="error-text hidden"></p>
@@ -761,12 +735,11 @@
     </div>
   </div>
 
-  <!-- 4. Delete Account Resolution Modal -->
   <div class="modal-backdrop hidden" id="delete-account-modal" role="dialog" aria-modal="true">
-    <div class="modal-card">
+    <div class="modal-card glass-surface">
       <div class="modal-header">
         <h3>Delete Account</h3>
-        <button type="button" class="icon-btn" data-close-modal="delete-account-modal" aria-label="Close">✕</button>
+        <button type="button" class="icon-btn" data-close-modal="delete-account-modal">✕</button>
       </div>
       <div id="delete-account-body"></div>
       <div class="modal-footer">
@@ -776,16 +749,15 @@
     </div>
   </div>
 
-  <!-- 5. Monthly Budget Planner Modal -->
   <div class="modal-backdrop hidden" id="budget-modal" role="dialog" aria-modal="true">
-    <div class="modal-card">
+    <div class="modal-card glass-surface">
       <div class="modal-header">
-        <h3>Monthly Personal Budgets</h3>
-        <button type="button" class="icon-btn" data-close-modal="budget-modal" aria-label="Close">✕</button>
+        <h3>Monthly Budgets</h3>
+        <button type="button" class="icon-btn" data-close-modal="budget-modal">✕</button>
       </div>
       <form id="budget-form" class="budget-add-row">
         <select id="budget-category"></select>
-        <input type="number" id="budget-limit" min="1" step="1" placeholder="Monthly limit" required />
+        <input type="number" id="budget-limit" min="1" step="1" placeholder="Monthly limit (₹)" required />
         <button type="submit" class="btn btn-primary">Set</button>
       </form>
       <div id="budget-list-container"></div>
