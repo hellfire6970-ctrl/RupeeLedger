@@ -487,7 +487,7 @@ const TransactionsModule = (() => {
       document.getElementById('tx-modal').classList.add('hidden');
       Utils.showToast('Transaction saved.', 'success');
       App.refreshAllViews();
-    });
+    }); 
 
     document.body.addEventListener('click', (e) => {
       const row = e.target.closest('[data-tx-detail]');
