@@ -1,6 +1,6 @@
 /**
  * app.js
- * High-speed SPA router with lazy/dirty view rendering and single delegated event controller.
+ * SPA router with full-screen Settings mode and lazy active-view rendering.
  */
 
 const App = (() => {
@@ -13,20 +13,19 @@ const App = (() => {
   };
 
   let activeView = 'dashboard';
-  const dirtyViews = new Set(Object.keys(VIEW_TITLES));
-
-  function renderView(viewName) {
-    if (viewName === 'dashboard') DashboardModule.renderDashboard();
-    else if (viewName === 'transactions') TransactionsModule.renderTransactionsView();
-    else if (viewName === 'accounts') AccountsModule.renderAccountsView();
-    else if (viewName === 'reports') ReportsModule.renderReportsView();
-    else if (viewName === 'settings') SettingsModule.renderSettingsView();
-    dirtyViews.delete(viewName);
-  }
+  let lastNonSettingsView = 'dashboard';
 
   function navigateTo(viewName) {
     if (!VIEW_TITLES[viewName]) return;
+    if (viewName !== 'settings') {
+      lastNonSettingsView = viewName;
+    }
     activeView = viewName;
+
+    const isSettings = viewName === 'settings';
+    document.getElementById('app-shell')?.classList.toggle('settings-open', isSettings);
+    // document.getElementById('topbar-settings-btn')?.classList.toggle('hidden', isSettings);
+    document.getElementById('close-settings-btn')?.classList.toggle('hidden', !isSettings);
 
     document.querySelectorAll('.view-section').forEach((sec) => {
       sec.classList.toggle('active', sec.id === `view-${viewName}`);
@@ -38,17 +37,16 @@ const App = (() => {
 
     document.getElementById('page-title').textContent = VIEW_TITLES[viewName];
     closeFabMenu();
-    SettingsModule.closeThemeDropdown();
-
-    if (dirtyViews.has(viewName)) {
-      renderView(viewName);
-    }
+    refreshAllViews();
   }
 
-  // Marks all views dirty, but only renders the currently visible view right now
   function refreshAllViews() {
-    Object.keys(VIEW_TITLES).forEach((v) => dirtyViews.add(v));
-    renderView(activeView);
+    SearchModule.syncAccountFilterDropdown();
+    if (activeView === 'dashboard') DashboardModule.renderDashboard();
+    else if (activeView === 'transactions') TransactionsModule.renderTransactionsView();
+    else if (activeView === 'accounts') AccountsModule.renderAccountsView();
+    else if (activeView === 'reports') ReportsModule.renderReportsView();
+    else if (activeView === 'settings') SettingsModule.renderSettingsView();
   }
 
   function toggleFabMenu() {
@@ -71,11 +69,8 @@ const App = (() => {
 
   function bindGlobalEvents() {
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('#theme-dropdown-wrap')) {
-        SettingsModule.closeThemeDropdown();
-      }
-      if (!e.target.closest('#fab-wrapper')) {
-        closeFabMenu();
+      if (e.target.closest('#close-settings-btn')) {
+        return navigateTo(lastNonSettingsView || 'dashboard');
       }
 
       const viewBtn = e.target.closest('[data-view]');
@@ -99,6 +94,8 @@ const App = (() => {
       if (closeModal) return document.getElementById(closeModal.dataset.closeModal)?.classList.add('hidden');
 
       if (e.target.classList.contains('modal-backdrop')) return e.target.classList.add('hidden');
+
+      if (!e.target.closest('#fab-wrapper')) closeFabMenu();
     });
 
     document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
@@ -113,8 +110,12 @@ const App = (() => {
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeFabMenu();
-        SettingsModule.closeThemeDropdown();
-        document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.add('hidden'));
+        const openModals = [...document.querySelectorAll('.modal-backdrop:not(.hidden)')];
+        if (openModals.length > 0) {
+          openModals.forEach((m) => m.classList.add('hidden'));
+        } else if (activeView === 'settings') {
+          navigateTo(lastNonSettingsView || 'dashboard');
+        }
       }
     });
   }
@@ -122,7 +123,6 @@ const App = (() => {
   function init() {
     StorageService.init();
     SettingsModule.applySavedTheme();
-    Utils.syncCurrencyLabels();
     SettingsModule.checkInitialPinLock();
 
     DashboardModule.bindEvents();
